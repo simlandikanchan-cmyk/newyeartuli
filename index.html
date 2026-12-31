@@ -123,44 +123,83 @@
               </g>
             </g>
           </g>
-          <text x="600" y="720" text-anchor="middle" font-family="serif" font-size="120" fill="#f7e6c4" opacity=".18" font-weight="300">2027</text>
+          <g class="hero__orbit" fill="none" stroke="#e8c48a">
+            <circle cx="980" cy="150" r="196" stroke-width="1" opacity=".16"/>
+            <circle cx="980" cy="150" r="238" stroke-width="1" opacity=".1" stroke-dasharray="2 10"/>
+            <ellipse cx="980" cy="150" rx="316" ry="118" stroke-width="1" opacity=".07" transform="rotate(-16 980 150)"/>
+          </g>
+          <text x="600" y="748" text-anchor="middle" font-family="serif" font-size="120" fill="#f7e6c4" opacity=".14" font-weight="300">2027</text>
         </svg>
       </div>
 
       <div class="hero__veil" aria-hidden="true"></div>
       <div class="hero__candle" aria-hidden="true"></div>
       <div class="hero__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="hero__edition" aria-hidden="true"><span data-personalize="year">2027</span></div>
 
       <div class="hero__content container">
-        <div class="hero__note">
-          <span>31 December 2026</span>
-          <span class="hero__note-rule" aria-hidden="true"></span>
-          <span>just before midnight</span>
+        <div class="hero__grid">
+          <div class="hero__copy">
+            <div class="hero__note">
+              <span>31 December 2026</span>
+              <span class="hero__note-rule" aria-hidden="true"></span>
+              <span>just before midnight</span>
+            </div>
+
+            <h1 class="hero__title">
+              <span class="hero__title-line">
+                <span class="word">Happy</span> <span class="word">New</span> <span class="word">Year,</span>
+              </span>
+              <span class="hero__title-hand" data-personalize="to">my love</span>
+            </h1>
+
+            <div class="hero__after">
+              <span class="hero__after-rule" aria-hidden="true"></span>
+              <p>A little surprise, a few memories, and some words from my heart.</p>
+            </div>
+
+            <div class="hero__cta">
+              <a class="hero__enter" href="#rose">
+                <span>begin</span>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0l-6-6m6 6l6-6"/></svg>
+              </a>
+              <button class="hero__spark" id="heroSpark" type="button" aria-label="Light the sky with fireworks">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z"/></svg>
+                <span>light the sky</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero__seal" aria-hidden="true">
+            <svg class="hero__seal-svg" viewBox="0 0 240 240">
+              <defs>
+                <radialGradient id="sealGold" cx="50%" cy="35%" r="70%">
+                  <stop offset="0" stop-color="#f7dfb3"/>
+                  <stop offset="1" stop-color="#c99a5e"/>
+                </radialGradient>
+                <path id="sealTextPath" d="M120,120 m-88,0 a88,88 0 1,1 176,0 a88,88 0 1,1 -176,0"/>
+              </defs>
+              <circle cx="120" cy="120" r="112" fill="none" stroke="rgba(232,196,138,0.22)" stroke-width="1"/>
+              <circle class="hero__seal-orbit" cx="120" cy="120" r="98" fill="none" stroke="rgba(232,196,138,0.4)" stroke-width="1" stroke-dasharray="1 7"/>
+              <circle cx="120" cy="120" r="88" fill="none" stroke="rgba(232,196,138,0.16)" stroke-width="1"/>
+              <text class="hero__seal-text">
+                <textPath href="#sealTextPath" startOffset="0">HAPPY NEW YEAR · A LITTLE SURPRISE · </textPath>
+              </text>
+              <g transform="translate(120 100)">
+                <path d="M0 14 C-18 -4 -32 2 -32 14 C-32 26 -17 36 0 50 C17 36 32 26 32 14 C32 2 18 -4 0 14 Z" fill="url(#sealGold)" opacity="0.92"/>
+                <text class="hero__seal-year" y="68" text-anchor="middle" data-personalize="year">2027</text>
+              </g>
+            </svg>
+            <p class="hero__seal-caption">a little keepsake<br/>for you</p>
+          </div>
         </div>
 
-        <h1 class="hero__title">
-          <span class="hero__title-line">
-            <span class="word">Happy</span> <span class="word">New</span> <span class="word">Year,</span>
-          </span>
-          <span class="hero__title-hand" data-personalize="to">my love</span>
-        </h1>
-
-        <div class="hero__after">
-          <span class="hero__after-rule" aria-hidden="true"></span>
-          <p>A little surprise, a few memories, and some words from my heart.</p>
-        </div>
-
-        <a class="hero__enter" href="#rose">
-          <span>begin</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0l-6-6m6 6l6-6"/></svg>
-        </a>
+        <nav class="hero__index" aria-label="Sections">
+          <a href="#rose"><span>01</span> rose</a>
+          <a href="#letter"><span>02</span> letter</a>
+          <a href="#memories"><span>03</span> memories</a>
+          <a href="#wish"><span>04</span> wish</a>
+        </nav>
       </div>
-
-      <button class="hero__spark" id="heroSpark" type="button" aria-label="Light the sky with fireworks">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z"/></svg>
-        <span>light the sky</span>
-      </button>
 
       <a class="scroll-cue" href="#rose" aria-label="Scroll to the rose">
         <span>turn the page</span>
@@ -252,7 +291,7 @@
         <!-- ✏️ Put your own real notes under each photo -->
         <div class="gallery" id="gallery">
           <figure class="photo-card photo-card--wide reveal" data-index="0" tabindex="0" role="button" aria-label="Open memory 1">
-            <div class="photo-card__frame" style="background-image:url('data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwBACdASoYAA0APt1cpkyopSOiMAgBEBuJagCdMoR8eBjPscZoaGmj2qAA/tw4Jn4jOVmg3GcRs79eeK+r2sqw81sF45+df010KLn/PVq67FK/qApzqGNmC5Fd+5WnLwwAA==')">
+            <div class="photo-card__frame" style="background-image:url('data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAAAQAwCdASoYAA0APu1iqU2ppaOiMAgBMB2JagCdMoAFqYAA/ukP+//t8Ece4i/oEQF2NO4a3Ul3x3KAKgTI5LmuIr9S5/6Bjx/pj/Pb9n9PfDLr/+uc/B13Xns1C817U7ynRh2JRG6wmK4HCd5f6C2gqk9OQIAA')">
               <picture>
                 <source srcset="images/opt/img2.webp" type="image/webp" />
                 <img src="images/img2.jpg" alt="A moment together we treasure" loading="lazy" decoding="async" width="1400" height="738" />
