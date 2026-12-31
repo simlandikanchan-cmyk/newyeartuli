@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#1a0605" />
+  <meta name="description" content="A little surprise, a few memories, and some words from my heart — for Tuli." />
+  <title>Happy New Year, Tuli · 2027</title>
+
+  <!-- Elegant editorial typography, with graceful local fallbacks when offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=DM+Sans:wght@300;400;500&family=Parisienne&family=Pinyon+Script&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Suspenseful prelude: a flame, our dates, then the reveal -->
+  <div class="prelude" id="prelude" role="status" aria-live="polite">
+    <div class="prelude__candle"></div>
+    <div class="prelude__inner">
+      <svg class="ld-flame" viewBox="0 0 46 70" aria-hidden="true">
+        <defs>
+          <radialGradient id="ldg" cx="50%" cy="70%" r="60%">
+            <stop offset="0" stop-color="#fff3c4"/>
+            <stop offset=".55" stop-color="#f4a94e"/>
+            <stop offset="1" stop-color="#c9501f"/>
+          </radialGradient>
+        </defs>
+        <path d="M23 2 C32 16 40 28 40 44 a17 17 0 0 1 -34 0 C6 30 14 22 23 2Z" fill="url(#ldg)"/>
+      </svg>
+      <div class="prelude__line" aria-hidden="true"></div>
+      <p class="ld-small"></p>
+      <p class="ld-big"></p>
+      <button class="ld-open" id="preludeOpen" type="button">Open Your Little Surprise 🌹</button>
+    </div>
+    <button class="ld-skip" id="preludeSkip" type="button" aria-label="Skip the intro">skip</button>
+  </div>
+
+  <!-- Ambient layers -->
+  <canvas class="embers-canvas" id="embers" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas class="fx-canvas" id="fx" aria-hidden="true"></canvas>
+
+  <!-- Floating navigation -->
+  <header class="nav" id="nav">
+    <a class="nav__brand" href="#top" aria-label="Back to the beginning">
+      <svg viewBox="0 0 24 24" class="heart-icon" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <span>us <em>·</em> <span data-personalize="year">2027</span></span>
+    </a>
+
+    <nav class="nav__links" aria-label="Explore our story">
+      <a href="#rose">A rose</a>
+      <a href="#letter">Letter</a>
+      <a href="#reasons">About you</a>
+      <a href="#chapters">Memories</a>
+      <a href="#wish">Make a wish</a>
+    </nav>
+
+    <div class="nav__actions">
+      <button class="sound-btn" id="soundToggle" type="button" aria-pressed="false" aria-label="Turn on gentle music">
+        <span class="sound-btn__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="sound-btn__label">sound</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ═══════════════════════ 00 · ENTRANCE ═══════════════════════ -->
+    <section class="hero" id="entrance" aria-label="New Year greeting">
+      <div class="hero__bg" aria-hidden="true">
+        <svg class="hero__art" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <radialGradient id="skyGlow" cx="50%" cy="60%" r="70%">
+              <stop offset="0" stop-color="#3a1410"/>
+              <stop offset="1" stop-color="#0a0303"/>
+            </radialGradient>
+            <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#ffe9b8" stop-opacity=".9"/>
+              <stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="1200" height="800" fill="url(#skyGlow)"/>
+          <circle cx="980" cy="140" r="120" fill="url(#moonGlow)"/>
+          <circle cx="980" cy="140" r="46" fill="#f7e6c4" opacity=".95"/>
+          <g class="hero__stars">
+            <circle cx="120" cy="90" r="1.6" fill="#f7e6c4"/>
+            <circle cx="260" cy="150" r="1.2" fill="#f7e6c4"/>
+            <circle cx="420" cy="60" r="1.8" fill="#f7e6c4"/>
+            <circle cx="560" cy="120" r="1.3" fill="#f7e6c4"/>
+            <circle cx="720" cy="80" r="1.5" fill="#f7e6c4"/>
+            <circle cx="300" cy="260" r="1.2" fill="#f7e6c4"/>
+            <circle cx="880" cy="230" r="1.4" fill="#f7e6c4"/>
+            <circle cx="1080" cy="300" r="1.6" fill="#f7e6c4"/>
+            <circle cx="160" cy="320" r="1.1" fill="#f7e6c4"/>
+            <circle cx="500" cy="280" r="1.4" fill="#f7e6c4"/>
+          </g>
+          <g class="hero__fireworks">
+            <g transform="translate(260 260)">
+              <circle r="3" fill="#f4a94e"/>
+              <g stroke="#f4a94e" stroke-width="1.5" opacity=".85">
+                <line x1="0" y1="0" x2="40" y2="0"/><line x1="0" y1="0" x2="-40" y2="0"/>
+                <line x1="0" y1="0" x2="0" y2="40"/><line x1="0" y1="0" x2="0" y2="-40"/>
+                <line x1="0" y1="0" x2="28" y2="28"/><line x1="0" y1="0" x2="-28" y2="-28"/>
+                <line x1="0" y1="0" x2="28" y2="-28"/><line x1="0" y1="0" x2="-28" y2="28"/>
+              </g>
+            </g>
+            <g transform="translate(820 300)">
+              <circle r="3" fill="#e0894a"/>
+              <g stroke="#e0894a" stroke-width="1.5" opacity=".8">
+                <line x1="0" y1="0" x2="50" y2="0"/><line x1="0" y1="0" x2="-50" y2="0"/>
+                <line x1="0" y1="0" x2="0" y2="50"/><line x1="0" y1="0" x2="0" y2="-50"/>
+                <line x1="0" y1="0" x2="35" y2="35"/><line x1="0" y1="0" x2="-35" y2="-35"/>
+                <line x1="0" y1="0" x2="35" y2="-35"/><line x1="0" y1="0" x2="-35" y2="35"/>
+              </g>
+            </g>
+            <g transform="translate(520 180)">
+              <circle r="2.5" fill="#ffe9b8"/>
+              <g stroke="#ffe9b8" stroke-width="1.2" opacity=".7">
+                <line x1="0" y1="0" x2="30" y2="0"/><line x1="0" y1="0" x2="-30" y2="0"/>
+                <line x1="0" y1="0" x2="0" y2="30"/><line x1="0" y1="0" x2="0" y2="-30"/>
+              </g>
+            </g>
+          </g>
+          <text x="600" y="720" text-anchor="middle" font-family="serif" font-size="120" fill="#f7e6c4" opacity=".18" font-weight="300">2027</text>
+        </svg>
+      </div>
+
+      <div class="hero__veil" aria-hidden="true"></div>
+      <div class="hero__candle" aria-hidden="true"></div>
+      <div class="hero__frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="hero__edition" aria-hidden="true"><span data-personalize="year">2027</span></div>
+
+      <div class="hero__content container">
+        <div class="hero__note">
+          <span>31 December 2026</span>
+          <span class="hero__note-rule" aria-hidden="true"></span>
+          <span>just before midnight</span>
+        </div>
+
+        <h1 class="hero__title">
+          <span class="hero__title-line">
+            <span class="word">Happy</span> <span class="word">New</span> <span class="word">Year,</span>
+          </span>
+          <span class="hero__title-hand" data-personalize="to">my love</span>
+        </h1>
+
+        <div class="hero__after">
+          <span class="hero__after-rule" aria-hidden="true"></span>
+          <p>A little surprise, a few memories, and some words from my heart.</p>
+        </div>
+
+        <a class="hero__enter" href="#rose">
+          <span>begin</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15m0 0l-6-6m6 6l6-6"/></svg>
+        </a>
+      </div>
+
+      <button class="hero__spark" id="heroSpark" type="button" aria-label="Light the sky with fireworks">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z"/></svg>
+        <span>light the sky</span>
+      </button>
+
+      <a class="scroll-cue" href="#rose" aria-label="Scroll to the rose">
+        <span>turn the page</span>
+        <i aria-hidden="true"></i>
+      </a>
+    </section>
+
+    <!-- ═══════════════════════ 00b · A ROSE, JUST FOR YOU ═════════════════ -->
+    <section class="section rose-section" id="rose">
+      <div class="rose-paper" aria-hidden="true">
+        <span class="rose-paper__margin"></span>
+        <span class="rose-paper__fold"></span>
+      </div>
+      <div class="container rose-layout">
+        <button class="rose-stage reveal" id="roseReplay" type="button" aria-label="Look at the rose again">
+          <span class="rose-stage__tape" aria-hidden="true"></span>
+          <span class="rose-stage__photo" style="background-image:url('data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQBACdASoQABgAPu1iqU2ppaOiMAgBMB2JYgCdMoADD5YC2iHr7kNUQgAAAPysVaAOflY+fU864zfonaBYvn5fbH+XhVkGmw5947zLMp9C8PGoWkVZGFASeB/9OwowwH2vDYkFWb/iatWm1zpK7O3CBAQT5ahooCK+1VjNHI8WUytAAAA=')">
+            <picture>
+              <source srcset="images/opt/littlerose.webp" type="image/webp" />
+              <img src="images/littlerose.jpg" alt="A little rose, just for you" loading="lazy" decoding="async" width="736" height="1104" />
+            </picture>
+          </span>
+          <span class="rose-stage__hint">tap the rose</span>
+        </button>
+
+        <div class="rose-copy reveal" data-delay="120">
+          <span class="rose-copy__eyebrow">for <span data-personalize="to">Tuli</span> <i aria-hidden="true"></i></span>
+          <h2 class="rose-copy__title">A little rose, <em>just for you.</em></h2>
+          <div class="rose-copy__body">
+            <p>I know orchids have your heart, but today I picked a rose.</p>
+            <p>Because this isn't really about the flower.</p>
+            <p>It's about the person receiving it.</p>
+            <p>And that person is you. ❤️</p>
+            <p>May your days bloom with happiness, just like this little rose.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════ 01 · THE LETTER ═══════════════════════ -->
+    <section class="section letter-section" id="letter">
+      <div class="container letter-layout">
+        <div class="section-marker reveal">
+          <span class="section-marker__label">Before this year begins</span>
+        </div>
+
+        <article class="letter-card reveal" data-delay="120">
+          <div class="letter-card__seal" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+          <p class="letter-card__date">December 31, 2026</p>
+          <p class="letter-card__salutation">Dear <span data-personalize="to">Tuli</span>,</p>
+
+          <div class="letter-card__body">
+            <p class="letter-line">Before this year begins, there's something I want you to know.</p>
+            <p class="letter-line">I'm genuinely glad our paths crossed.</p>
+            <p class="letter-line">It started with a simple hello, and somehow those little conversations became something I look forward to.</p>
+            <p class="letter-line">From getting to know each other, sharing random thoughts, laughing at silly things, to those moments when time just seems to pass without us noticing...</p>
+            <p class="letter-line">I'm grateful for all of it.</p>
+            <p class="letter-line">I love how you can be thoughtful about the smallest things. I love your little reactions, your way of expressing yourself, and the way some conversations with you can make an ordinary day feel a little different.</p>
+            <p class="letter-line">I hope <span data-personalize="year">2027</span> is kind to you.</p>
+            <p class="letter-line">I hope you achieve the things you've been quietly wishing for. I hope you find peace on difficult days, confidence when you doubt yourself, and countless reasons to smile.</p>
+            <p class="letter-line">And whenever life feels a little overwhelming, I hope you remember that you don't always have to have everything figured out.</p>
+            <p class="letter-line">There's no need to rush anything.</p>
+            <p class="letter-line">I'd rather we keep understanding each other, keep being honest, keep laughing, and allow the beautiful things to happen naturally.</p>
+            <p class="letter-line">I don't know what every page of this new year will look like, but I'd be happy to create some lovely memories along the way.</p>
+            <p class="letter-line">Thank you for being you, <span data-personalize="to">Tuli</span>.</p>
+            <p class="letter-line">Keep that beautiful smile.</p>
+            <p class="letter-line">Happy New Year <span data-personalize="year">2027</span>!</p>
+          </div>
+
+          <div class="letter-card__signoff">
+            <span class="letter-card__signature letter-card__signature--long" data-personalize="from">With warmth, care and a rose just for you. 🌹</span>
+            <span class="letter-card__heart" aria-hidden="true">♡</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════ 02 · OUR MEMORIES ═══════════════════════ -->
+    <section class="section memories-section" id="memories">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">some photos of us</span>
+          <h2 class="section-title">I keep coming back to <em>these</em></h2>
+          <p class="section-sub">Tap one to make it bigger. I don't remember the date on most of them, I just remember how they felt.</p>
+        </header>
+
+        <!-- ✏️ Put your own real notes under each photo -->
+        <div class="gallery" id="gallery">
+          <figure class="photo-card photo-card--wide reveal" data-index="0" tabindex="0" role="button" aria-label="Open memory 1">
+            <div class="photo-card__frame" style="background-image:url('data:image/webp;base64,UklGRm4AAABXRUJQVlA4IGIAAAAwBACdASoYAA0APt1cpkyopSOiMAgBEBuJagCdMoR8eBjPscZoaGmj2qAA/tw4Jn4jOVmg3GcRs79eeK+r2sqw81sF45+df010KLn/PVq67FK/qApzqGNmC5Fd+5WnLwwAA==')">
+              <picture>
+                <source srcset="images/opt/img2.webp" type="image/webp" />
+                <img src="images/img2.jpg" alt="A moment together we treasure" loading="lazy" decoding="async" width="1400" height="738" />
+              </picture>
+              <span class="photo-card__glare" aria-hidden="true"></span>
+              <span class="photo-card__zoom" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              </span>
+            </div>
+            <figcaption class="photo-card__caption">
+              <span class="photo-card__num">01</span>
+              <div>
+                <strong>This one's my favourite</strong>
+                <span class="photo-card__note">no reason, just is</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card photo-card--tall reveal" data-index="1" tabindex="0" role="button" aria-label="Open memory 2">
+            <div class="photo-card__frame" style="background-image:url('data:image/webp;base64,UklGRpYAAABXRUJQVlA4IIoAAADQAwCdASoNABgAPt1apkyopSOiMAgBEBuJYwAAPhB+vfQkTEaI6IAA/uom7uoT67GDbgwFz2ZKbcJEHOtOMn0P1FKpa2OCKuX0Ti6z5yRzdj+w9yvjCOvAK64CMwAhbW0rvTrsd+qWruEmWZ+K43lCpudpAbZ26mqWrjesa+yldRAlheddoERIAAA=')">
+              <picture>
+                <source srcset="images/opt/img3.webp" type="image/webp" />
+                <img src="images/img3.jpg" alt="A quiet moment with you" loading="lazy" decoding="async" width="800" height="1427" />
+              </picture>
+              <span class="photo-card__glare" aria-hidden="true"></span>
+              <span class="photo-card__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+            </div>
+            <figcaption class="photo-card__caption">
+              <span class="photo-card__num">02</span>
+              <div>
+                <strong>You</strong>
+                <span class="photo-card__note">I could look at this for ages</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card photo-card--portrait reveal" data-index="2" tabindex="0" role="button" aria-label="Open memory 3">
+            <div class="photo-card__frame" style="background-image:url('data:image/webp;base64,UklGRowAAABXRUJQVlA4IIAAAADwAwCdASoQABgAPt1cpkyopSOiMAgBEBuJZAAAUV3RIiwS/whSfY8AAP7p9albqsinF5iloCMTJMY37d0s0fd7hh+1GRmm6Yl+bsUqPPFByzpdt88XIl3zBl9cHEk847liy5kQIP5398uE3IVf+MIaVMakdte8No3OYTL1CwAAAA==')">
+              <picture>
+                <source srcset="images/opt/img4.webp" type="image/webp" />
+                <img src="images/img4.jpg" alt="A memory that still makes me smile" loading="lazy" decoding="async" width="462" height="693" />
+              </picture>
+              <span class="photo-card__glare" aria-hidden="true"></span>
+              <span class="photo-card__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+            </div>
+            <figcaption class="photo-card__caption">
+              <span class="photo-card__num">03</span>
+              <div>
+                <strong>This one</strong>
+                <span class="photo-card__note">still makes me smile, every time I see it</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card photo-card--landscape reveal" data-index="3" tabindex="0" role="button" aria-label="Open memory 4">
+            <div class="photo-card__frame" style="background-image:url('data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAADwBACdASoYABIAPt1eok0opSMiMBgMARAbiUAYz4IeCXu1o0stjhd4lqFW9Tqd/oAA/u9jEjAXEDn+9Z4wUl8OLqVpEIP8jt+tMuC+Miog+Yp77uaPVaHdlZy8sH5Jlo+vNKCRHrYurBDvtZfeAdg0spgAAA==')">
+              <picture>
+                <source srcset="images/opt/img5.webp" type="image/webp" />
+                <img src="images/img5.jpg" alt="Us, in warm light" loading="lazy" decoding="async" width="1400" height="1050" />
+              </picture>
+              <span class="photo-card__glare" aria-hidden="true"></span>
+              <span class="photo-card__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+            </div>
+            <figcaption class="photo-card__caption">
+              <span class="photo-card__num">04</span>
+              <div>
+                <strong>No idea when this was</strong>
+                <span class="photo-card__note">but I remember the day</span>
+              </div>
+            </figcaption>
+          </figure>
+
+          <figure class="photo-card photo-card--cinema reveal" data-index="4" tabindex="0" role="button" aria-label="Open memory 5">
+            <div class="photo-card__frame" style="background-image:url('data:image/webp;base64,UklGRpgAAABXRUJQVlA4IIwAAACQBACdASoYAA4APt1cpkyopSOiMAgBEBuJaACdH8ADFQ/6a244zzu/7XUZNgAA/u9jPLQolwIaYlfQcOVQ+JUefYrKSJDgTDIScHNIcLIV3yOd6VKuIXMYenX6YxX3HzlOrUe9pljvvRVBcVC8WboCwOFMJJbiWaCj9MovRKeT9YTjlqHgBpCjEXAAAA==')">
+              <picture>
+                <source srcset="images/opt/entrance.webp" type="image/webp" />
+                <img src="entrance.png" alt="The glow of us at the start of this story" loading="lazy" decoding="async" width="1672" height="941" />
+              </picture>
+              <span class="photo-card__glare" aria-hidden="true"></span>
+              <span class="photo-card__zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></span>
+            </div>
+            <figcaption class="photo-card__caption">
+              <span class="photo-card__num">05</span>
+              <div>
+                <strong>Last year, right here</strong>
+                <span class="photo-card__note">let's take another one like it</span>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════ 03 · A FEW THINGS I ADORE ═══════════════════ -->
+    <section class="section notes-section" id="reasons">
+      <div class="container">
+        <header class="section-head reveal">
+          <span class="eyebrow">stuff I love about you</span>
+          <h2 class="section-title">A Few Things I Adore About You</h2>
+          <p class="section-sub">A few little things, off the top of my head.<br />Nothing complicated. Just things I've noticed and genuinely appreciate.</p>
+        </header>
+
+        <div class="notes-spread">
+          <button class="note-card reveal" type="button" aria-expanded="false">
+            <span class="note-card__tape" aria-hidden="true"></span>
+            <span class="note-card__mark" aria-hidden="true">♡</span>
+            <span class="note-card__title">YOUR LAUGH</span>
+            <span class="note-card__fold" aria-hidden="true"><i></i></span>
+            <span class="note-card__body">
+              <span class="note-card__text">It has a way of making even ordinary moments feel special. And honestly, it's difficult not to smile when you're laughing.</span>
+              <span class="note-card__heart" aria-hidden="true">♡</span>
+            </span>
+            <span class="note-card__hint">tap to open</span>
+          </button>
+
+          <button class="note-card reveal" data-delay="90" type="button" aria-expanded="false">
+            <span class="note-card__tape" aria-hidden="true"></span>
+            <span class="note-card__mark" aria-hidden="true">❋</span>
+            <span class="note-card__title">HOW YOU NOTICE</span>
+            <span class="note-card__fold" aria-hidden="true"><i></i></span>
+            <span class="note-card__body">
+              <span class="note-card__text">You notice little things that others might walk right past. I find that really beautiful about you.</span>
+              <span class="note-card__heart" aria-hidden="true">♡</span>
+            </span>
+            <span class="note-card__hint">tap to open</span>
+          </button>
+
+          <button class="note-card reveal" type="button" aria-expanded="false">
+            <span class="note-card__tape" aria-hidden="true"></span>
+            <span class="note-card__mark" aria-hidden="true">☾</span>
+            <span class="note-card__title">THE WAY YOU UNDERSTAND</span>
+            <span class="note-card__fold" aria-hidden="true"><i></i></span>
+            <span class="note-card__body">
+              <span class="note-card__text">Sometimes I don't even have to explain everything. Somehow, you understand what I'm trying to say. That's a rare feeling.</span>
+              <span class="note-card__heart" aria-hidden="true">♡</span>
+            </span>
+            <span class="note-card__hint">tap to open</span>
+          </button>
+
+          <button class="note-card reveal" data-delay="90" type="button" aria-expanded="false">
+            <span class="note-card__tape" aria-hidden="true"></span>
+            <span class="note-card__mark" aria-hidden="true">✿</span>
+            <span class="note-card__title">YOUR MESSAGES</span>
+            <span class="note-card__fold" aria-hidden="true"><i></i></span>
+            <span class="note-card__body">
+              <span class="note-card__text">Some conversations stay in my mind long after they've ended. Yours have a habit of doing that.</span>
+              <span class="note-card__heart" aria-hidden="true">♡</span>
+            </span>
+            <span class="note-card__hint">tap to open</span>
+          </button>
+
+          <button class="note-card reveal" type="button" aria-expanded="false">
+            <span class="note-card__tape" aria-hidden="true"></span>
+            <span class="note-card__mark" aria-hidden="true">✦</span>
+            <span class="note-card__title">YOUR THOUGHTFULNESS</span>
+            <span class="note-card__fold" aria-hidden="true"><i></i></span>
+            <span class="note-card__body">
+              <span class="note-card__text">The little things you say and do show how much thought you put into people and moments.</span>
+              <span class="note-card__heart" aria-hidden="true">♡</span>
+            </span>
+            <span class="note-card__hint">tap to open</span>
+          </button>
+
+          <button class="note-card reveal" data-delay="90" type="button" aria-expanded="false">
+            <span class="note-card__tape" aria-hidden="true"></span>
+            <span class="note-card__mark" aria-hidden="true">♡</span>
+            <span class="note-card__title">JUST YOU</span>
+            <span class="note-card__fold" aria-hidden="true"><i></i></span>
+            <span class="note-card__body">
+              <span class="note-card__text">No particular reason, no complicated explanation. Simply you, being yourself. And that's lovely.</span>
+              <span class="note-card__heart" aria-hidden="true">♡</span>
+            </span>
+            <span class="note-card__hint">tap to open</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════ 04 · MEMORIES WITH NO PHOTOS ═══════════════ -->
+    <section class="section chapters-section" id="chapters" aria-labelledby="mm-title">
+      <div class="container mm">
+        <header class="section-head reveal">
+          <h2 id="mm-title" class="mm-title">A Few Moments Worth Keeping</h2>
+          <p class="mm-lead">Some memories don't need grand occasions. Sometimes the smallest beginnings become the sweetest stories.</p>
+        </header>
+
+        <div class="mm-grid">
+          <!-- 1. FIRST HELLO -->
+          <article class="mm-card reveal" tabindex="0" role="button" aria-expanded="false">
+            <div class="mm-art">
+              <svg viewBox="0 0 320 220" role="img" aria-label="Two chat bubbles">
+                <rect class="s-wine" x="28" y="38" width="150" height="54" rx="22"/>
+                <path class="s-wine" d="M50 90 L40 108 L72 92Z"/>
+                <text class="s-text" x="103" y="73" text-anchor="middle">hi</text>
+                <g class="c-reply">
+                  <rect class="s-wine" x="142" y="110" width="150" height="54" rx="22"/>
+                  <path class="s-wine" d="M270 162 L284 182 L248 164Z"/>
+                  <g class="c-dots"><circle cx="190" cy="137" r="5"/><circle cx="217" cy="137" r="5"/><circle cx="244" cy="137" r="5"/></g>
+                  <text class="s-text c-hey" x="217" y="146" text-anchor="middle">hey</text>
+                </g>
+              </svg>
+            </div>
+            <span class="mm-stamp">04 DECEMBER</span>
+            <h3>THE FIRST HELLO</h3>
+            <p class="mm-note">A simple Facebook hello.</p>
+            <p class="mm-more">Neither of us probably knew how many conversations could follow that little beginning.</p>
+            <span class="mm-hint">tap to open</span>
+          </article>
+
+          <!-- 2. FIRST TIME WE MET -->
+          <article class="mm-card reveal" data-delay="100" tabindex="0" role="button" aria-expanded="false">
+            <div class="mm-art">
+              <svg viewBox="0 0 320 220" role="img" aria-label="A calendar page with the 6th circled">
+                <rect class="s-wine" x="90" y="26" width="140" height="152" rx="6"/>
+                <path class="s-line" d="M90 62 H230"/>
+                <path class="s-line" d="M122 16 V36 M198 16 V36"/>
+                <text class="s-small" x="160" y="52" text-anchor="middle">December</text>
+                <text class="s-big" x="160" y="148" text-anchor="middle">6</text>
+                <path class="s-ring" pathLength="1" d="M146 90 C112 98 104 138 130 158 C154 176 202 162 210 132 C218 100 184 84 152 92"/>
+              </svg>
+            </div>
+            <span class="mm-stamp">06 DECEMBER</span>
+            <h3>THE FIRST MEETING</h3>
+            <p class="mm-note">From chatting to finally meeting in person.</p>
+            <p class="mm-more">A little nervousness, lots of conversations, and a memory that made getting to know you feel even more special.</p>
+            <span class="mm-hint">tap to open</span>
+          </article>
+
+          <!-- 3. THE CHRISTMAS CAKE -->
+          <article class="mm-card reveal" data-delay="180" tabindex="0" role="button" aria-expanded="false">
+            <div class="mm-art">
+              <svg viewBox="0 0 320 220" role="img" aria-label="A cake with one candle">
+                <defs>
+                  <radialGradient id="kg" cx="50%" cy="50%" r="50%">
+                    <stop offset="0" stop-color="#e0894a" stop-opacity=".5"/>
+                    <stop offset="1" stop-color="#e0894a" stop-opacity="0"/>
+                  </radialGradient>
+                </defs>
+                <circle class="k-glow" cx="160" cy="54" r="56" fill="url(#kg)"/>
+                <ellipse class="s-line" cx="160" cy="180" rx="100" ry="10"/>
+                <rect class="s-wine" x="92" y="130" width="136" height="46" rx="8"/>
+                <path class="s-line" d="M92 138 q11.3 10 22.6 0 t22.6 0 t22.6 0 t22.6 0 t22.6 0 t22.6 0"/>
+                <rect class="s-wine" x="118" y="96" width="84" height="34" rx="7"/>
+                <path class="s-line" d="M118 104 q10.5 12 21 0 t21 0 t21 0 t21 0"/>
+                <rect class="s-wine" x="156" y="68" width="8" height="28" rx="2"/>
+                <path class="s-line" d="M160 68 V63"/>
+                <path class="k-flame" d="M160 36 C167 45 171 51 171 56 a11 11 0 0 1 -22 0 C149 51 153 45 160 36Z"/>
+              </svg>
+            </div>
+            <span class="mm-stamp">CHRISTMAS</span>
+            <h3>A SWEET LITTLE SURPRISE</h3>
+            <p class="mm-note">Christmas lights, warmth, smiles and that lovely cake.</p>
+            <p class="mm-more">A little gesture, but a memory worth keeping close.</p>
+            <span class="mm-hint">tap to light it</span>
+          </article>
+
+          <!-- 4. CHURCH TOGETHER -->
+          <article class="mm-card reveal" data-delay="260" tabindex="0" role="button" aria-expanded="false">
+            <div class="mm-art">
+              <svg viewBox="0 0 320 220" role="img" aria-label="A small church with two people standing side by side">
+                <path class="s-line" d="M30 190 H290"/>
+                <path class="s-wine" d="M84 190 V128 L112 112 H208 L236 128 V190Z"/>
+                <path class="s-wine" d="M136 190 V80 L160 56 L184 80 V190Z"/>
+                <path class="s-line" d="M160 56 V30 M150 40 H170"/>
+                <path class="ch-glow" d="M148 190 V166 a12 12 0 0 1 24 0 V190Z"/>
+                <path class="ch-glow" d="M102 160 V148 a8 8 0 0 1 16 0 V160Z"/>
+                <path class="ch-glow" d="M202 160 V148 a8 8 0 0 1 16 0 V160Z"/>
+                <path class="ch-glow" d="M154 112 V102 a6 6 0 0 1 12 0 V112Z"/>
+                <circle class="s-wine" cx="252" cy="168" r="5"/>
+                <path class="s-wine" d="M244 190 V182 a8 8 0 0 1 16 0 V190Z"/>
+                <circle class="s-wine" cx="268" cy="168" r="5"/>
+                <path class="s-wine" d="M260 190 V182 a8 8 0 0 1 16 0 V190Z"/>
+              </svg>
+            </div>
+            <span class="mm-stamp">A MOMENT AT CHURCH</span>
+            <h3>TOGETHER</h3>
+            <p class="mm-note">A peaceful moment, a beautiful atmosphere, and another little memory from our time together.</p>
+            <p class="mm-more">Some moments are special simply because of the company.</p>
+            <span class="mm-hint">tap to light it</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════ 05 · MAKE A WISH ═══════════════════════ -->
+    <section class="section wish-section" id="wish">
+      <div class="wish__sky" aria-hidden="true"></div>
+      <div class="container wish__inner">
+        <div class="wish__layout">
+          <div class="wish__intro reveal">
+            <h2 class="wish__title">A Wish for <em><span data-personalize="year">2027</span> ✨</em></h2>
+            <p class="wish__sub">If you could ask this new year for a few beautiful things, what would they be?<br />Write a little wish, a dream, or even something completely random.<br />No rules. No expectations. Just your thoughts.</p>
+
+            <svg class="wish__lantern" viewBox="0 0 120 168" aria-hidden="true">
+              <defs>
+                <radialGradient id="wlGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0" stop-color="#e0894a" stop-opacity=".48"/>
+                  <stop offset="1" stop-color="#e0894a" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <circle class="wl-glow" cx="60" cy="90" r="56" fill="url(#wlGlow)"/>
+              <path class="wl-line" d="M60 4 V30"/>
+              <path class="wl-line" d="M44 34 H76 M48 34 L40 46 H80 L72 34"/>
+              <path class="wl-paper" d="M40 46 Q29 84 40 120 H80 Q91 84 80 46 Z"/>
+              <path class="wl-line" d="M60 46 V120 M40 83 H80"/>
+              <path class="wl-flame" d="M60 72 C65 80 68 85 68 90 a8 8 0 0 1 -16 0 C52 85 55 80 60 72Z"/>
+              <path class="wl-line" d="M46 120 H74 M50 120 L52 136 H68 L70 120"/>
+            </svg>
+          </div>
+
+          <form class="wish-card reveal" data-delay="120" id="wishForm" autocomplete="off">
+            <span class="wish-card__tape" aria-hidden="true"></span>
+            <label class="wish-card__label" for="wishInput">Your wish for the new year</label>
+            <div class="wish-card__field">
+              <input id="wishInput" name="wish" type="text" maxlength="90" placeholder="Write your wish here..." />
+              <span class="wish-card__rule" aria-hidden="true"></span>
+            </div>
+            <button class="wish-card__send" type="submit">
+              <span>Let It Go ✨</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5m0 0l-5 5m5-5l5 5"/></svg>
+            </button>
+          </form>
+        </div>
+
+        <div class="wish__garland reveal" data-delay="200">
+          <span class="wish__garland-label">A few little wishes from me:</span>
+          <div class="wishes-board" id="wishesBoard" aria-live="polite" aria-label="Wishes released"></div>
+          <p class="wish__closing">And above all, may you always feel happy being yourself.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════ 07 · FINAL FIREWORKS ═══════════════════════ -->
+    <section class="section finale" id="forever">
+      <div class="finale__halo" aria-hidden="true"></div>
+      <div class="finale__outline-year" aria-hidden="true"><span data-personalize="year">2027</span></div>
+
+      <div class="container finale__inner">
+        <div class="finale__margin-note reveal">
+          <span>And That's My Little Wish for You...</span>
+          <i aria-hidden="true"></i>
+        </div>
+
+        <div class="finale__composition">
+          <article class="finale__slip reveal" data-delay="120">
+            <span class="finale__tape" aria-hidden="true"></span>
+            <span class="finale__stamp"><span data-personalize="year">2027</span></span>
+            <svg class="finale__flourish" viewBox="0 0 180 26" aria-hidden="true">
+              <path d="M4 18 C 38 4, 76 22, 112 12 C 138 5, 158 9, 176 6" />
+            </svg>
+            <div class="finale__vow finale__vow--long">
+              <p>May this year bring you more happiness than you expect, more beautiful surprises than you imagine, and more reasons to smile than you can count.</p>
+              <p>Thank you for being a lovely part of my December.</p>
+              <p>Here's to new beginnings, little adventures, endless conversations and memories waiting to happen.</p>
+              <p>Keep smiling, <span data-personalize="to">Tuli</span>.</p>
+              <p>Happy New Year, once again! ❤️</p>
+              <p>There's still more I'd love to tell you, but some things are better said in person.</p>
+              <p>See you soon. 🌹</p>
+            </div>
+            <div class="finale__sign">
+              <svg class="finale__ink-heart" viewBox="0 0 48 44" aria-hidden="true">
+                <path d="M24 39 C 8 28, 3 19, 6 12 C 9 5, 18 5, 24 13 C 30 5, 39 5, 42 12 C 45 19, 40 28, 24 39 Z" />
+              </svg>
+              <span>— With lots of warmth</span>
+            </div>
+          </article>
+
+          <div class="finale__aside reveal" data-delay="320">
+            <button class="finale__spark-btn" id="celebrateBtn" type="button">
+              <span class="finale__spark-ring" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2z"/></svg>
+              </span>
+              <span>fireworks, one more time</span>
+            </button>
+          </div>
+        </div>
+
+        <a class="finale__replay reveal" data-delay="460" href="#top">read it again from the top</a>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════ 08 · LAST LITTLE SURPRISE ═══════════════════ -->
+    <section class="section last-section" id="last">
+      <div class="container last__inner reveal">
+        <span class="last__eyebrow">ONE LAST LITTLE THING...</span>
+        <p class="last__line">If this little surprise made you smile, then it has done exactly what I hoped it would.</p>
+        <p class="last__line">Keep this page as a little reminder of a beautiful beginning.</p>
+        <button class="last__save" id="shareBtn" type="button">Save This Little Memory ♡</button>
+        <p class="last__credit">Made with a little thought, a lot of care, and one rose for you.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="footer__heart" aria-hidden="true">♥</span>
+    <span data-personalize="year">2027</span>
+  </footer>
+
+  <!-- ═══════════════════════ MEMORY LIGHTBOX ═══════════════════════ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Memory viewer" hidden>
+    <div class="lightbox__backdrop" data-close></div>
+    <button class="lightbox__close" type="button" data-close aria-label="Close memory">✕</button>
+    <button class="lightbox__nav lightbox__nav--prev" type="button" id="lbPrev" aria-label="Previous memory">‹</button>
+
+    <div class="lightbox__stage">
+      <div class="lightbox__image-wrap">
+        <img id="lbImage" src="" alt="" />
+      </div>
+      <div class="lightbox__meta">
+        <span class="lightbox__counter" id="lbCounter">01 / 05</span>
+        <h3 id="lbTitle"></h3>
+        <p id="lbNote"></p>
+        <button class="heart-btn" id="heartBtn" type="button" aria-label="Send a heart to this memory">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          <span id="heartCount">0</span>
+        </button>
+      </div>
+    </div>
+
+    <button class="lightbox__nav lightbox__nav--next" type="button" id="lbNext" aria-label="Next memory">›</button>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
